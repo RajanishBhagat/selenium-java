@@ -1,0 +1,187 @@
+1. What are the Selenium4 Features .
+-  1. W3C WebDriver Protocol => Selenium 4 follows the official W3C WebDriver standard instead of the older JSON Wire Protocol.
+   2. Relative Locators =>Five relative locators to identify elements relative to other elements above(),below(),toLeftOf(),toRightOf(),near().
+   3. Chrome DevTools Protocol (CDP) => Selenium 4 provides access to Chrome DevTools Protocol.
+   4. New Window and Tab Management => driver.switchTo().newWindow(WindowType.TAB); and driver.switchTo().newWindow(WindowType.WINDOW);
+   5. Improved Actions Class =>
+            Actions actions = new Actions(driver);
+            actions.scrollByAmount(0, 500).perform(); // Scroll down
+            actions.scrollToElement(element).perform();   // Scroll to element
+   6. WebElement Screenshot => Selenium 4 allows you to capture screenshots of individual web elements.
+            WebElement element = driver.findElement(By.id("content"));
+            File screenshot = element.getScreenshotAs(OutputType.FILE);
+   7. Updated Browser Options Classes => Selenium 4 recommends browser-specific Options classes for configuring capabilities.
+                Examples:
+                - ChromeOptions
+                - FirefoxOptions
+                - EdgeOptions
+                - SafariOptions
+2. Selenium fundamentals :
+   #	Interview question	Key answer
+   1	What is Selenium?	An open-source suite for automating web browsers.
+   2	What are the components of Selenium?	Selenium WebDriver, Selenium IDE and Selenium Grid.
+   3	What is Selenium WebDriver?	An API used to automate browser interactions.
+   4	What are the advantages of Selenium?	Open-source, cross-browser, multi-language and integration support.
+   5	What are the limitations of Selenium?	Does not directly automate desktop applications or CAPTCHA; no built-in test reporting.
+   6	Which programming languages are supported?	Java, Python, C#, JavaScript, Ruby and others.
+   7	What is WebDriver?	An interface that provides browser automation methods.
+   8	What is the difference between WebDriver and ChromeDriver?	WebDriver is an interface; ChromeDriver is a browser-specific implementation.
+   9	What is the difference between Selenium 3 and Selenium 4?	Selenium 4 uses W3C WebDriver and adds features such as relative locators and improved Grid.
+   10	What is headless browser execution?	Running a browser without displaying its graphical window.
+
+3. Locators and WebElements :
+  #	Interview question	Key answer
+  11	What are locators in Selenium?	Strategies to identify web elements.
+  12	What are the different locator types?	ID, Name, Class Name, Tag Name, Link Text, Partial Link Text, CSS Selector and XPath.
+  13	Difference between XPath and CSS Selector?	Both locate elements; XPath supports DOM traversal and text-based matching.
+  14	Difference between absolute and relative XPath?	Absolute starts from the root; relative starts from a specified element or node.
+  15	Which locator is preferred?	Unique ID, when available and reliable.
+  16	Difference between findElement() and findElements()?	First returns one element or throws an exception; second returns a list, possibly empty.
+  17	How do you handle dynamic IDs?	Use XPath/CSS attribute matching or other stable attributes.
+  18	Can we use multiple attributes in XPath?	Yes, using and or or.
+  19	What is the difference between getText() and getAttribute()?	Visible text versus an element attribute value.
+  20	Difference between isDisplayed(), isEnabled() and isSelected()?	Checks visibility, enabled state and selection state respectively.
+
+4. Waits in Selenium :
+  #	Interview question	Key answer
+  21	What are waits in Selenium?	Mechanisms to handle synchronization between browser and application.
+  22	What are the types of waits?	Implicit, Explicit and Fluent Wait.
+  23	What is Implicit Wait?	Waits for element presence during element searches.
+  24	What is Explicit Wait?	Waits until a specified condition is satisfied.
+  25	What is Fluent Wait?	Explicit wait with configurable polling and exception handling.
+  26	What is the default polling interval of WebDriverWait?	500 milliseconds in Selenium Java.
+  27	What is the default polling interval of FluentWait?	500 milliseconds.
+  28	What is the difference between presence and visibility?	Presence means in DOM; visibility means displayed with non-zero dimensions.
+  29	Difference between visibilityOfElementLocated() and elementToBeClickable()?	Visibility checks displayed state; clickable checks visible and enabled.
+  30	Can we use Implicit and Explicit Wait together?	Not recommended because it can cause unpredictable combined wait times.
+
+5. Browser and window handling :
+   #	Interview question	Key answer
+   31	How do you maximize the browser?	driver.manage().window().maximize()
+   32	How do you get the current URL?	driver.getCurrentUrl()
+   33	Difference between get() and navigate().to()?	Both navigate to a URL; navigation API also provides back, forward and refresh.
+   34	Difference between close() and quit()?	Close current window versus terminate the entire WebDriver session.
+   35	How do you handle multiple windows?	Use getWindowHandles() and switchTo().window().
+   36	How do you handle multiple tabs?	Use window handles or Selenium 4 newWindow(WindowType.TAB).
+   37	How do you handle frames?	Use switchTo().frame().
+   38	How do you switch back to the main document?	switchTo().defaultContent()
+   39	How do you handle browser alerts?	Use switchTo().alert().
+   40	How do you handle cookies?	Use driver.manage().getCookies() and related methods.
+
+6. Mouse and keyboard operations :
+   #	Interview question	Key answer
+   41	What is the Actions class?	Provides advanced keyboard, mouse and wheel interactions.
+   42	How do you perform mouse hover?	moveToElement()
+   43	How do you perform right-click?	contextClick()
+   44	How do you perform double-click?	doubleClick()
+   45	How do you drag and drop?	dragAndDrop()
+   46	How do you press keyboard keys?	sendKeys() or Actions keyboard methods.
+   47	Difference between CONTROL and COMMAND?	CONTROL is commonly used on Windows/Linux; COMMAND on macOS.
+   48	What is keyDown()?	Holds a keyboard key down.
+   49	What is keyUp()?	Releases a keyboard key.
+   50	How do you scroll using Actions?	scrollByAmount() or scrollToElement().
+
+7. JavaScriptExecutor :
+   #	Interview question	Key answer
+   51	What is JavaScriptExecutor?	Selenium interface to execute JavaScript in the browser.
+   52	What are its methods?	executeScript() and executeAsyncScript().
+   53	How do you click using JavaScript?	arguments[0].click()
+   54	How do you scroll to an element?	scrollIntoView()
+   55	How do you highlight an element?	Modify its CSS border using JavaScript.
+   56	Difference between JavaScript click and Selenium click?	JavaScript invokes DOM click; Selenium performs a WebDriver interaction with interactability checks.
+   57	How do you retrieve page title?	return document.title
+   58	How do you retrieve page height?	return document.body.scrollHeight
+   59	What is arguments[0]?	Refers to the first argument passed from Java to JavaScript.
+   60	When should JavaScriptExecutor be used?	When standard WebDriver APIs cannot accomplish a suitable browser-side operation.
+
+8. Selenium 4 advanced features :
+   #	Interview question	Key answer
+   61	What is W3C WebDriver Protocol?	Standard protocol for communication between automation clients and browsers.
+   62	What are Relative Locators?	Locators that identify elements based on their position relative to other elements.
+   63	What are the five Relative Locators?	Above, Below, Near, ToLeftOf and ToRightOf.
+   64	What is Chrome DevTools Protocol?	Protocol that provides access to Chrome browser debugging and control features.
+   65	What is WebDriver BiDi?	Bidirectional browser communication protocol supporting browser events and commands.
+   66	Difference between CDP and BiDi?	CDP is Chrome-specific; BiDi is a standardized cross-browser protocol.
+   67	What is Selenium Grid 4?	Distributed browser automation infrastructure.
+   68	How do you open a new tab?	driver.switchTo().newWindow(WindowType.TAB)
+   69	How do you capture an element screenshot?	element.getScreenshotAs(OutputType.FILE)
+   70	How do you generate a PDF?	Use the PrintsPage interface and print() method.
+   71	What is ChromeOptions?	Class used to configure Chrome browser capabilities and arguments.
+   72	What is DesiredCapabilities?	Older generic capability configuration class, deprecated in Selenium 4.
+
+9. Exception handling in Selenium :
+   #	Interview question	Key answer
+   73	What is NoSuchElementException?	Element cannot be located.
+   74	What is StaleElementReferenceException?	Previously located element is no longer attached to the current DOM.
+   75	What is ElementNotInteractableException?	Element exists but cannot be interacted with.
+   76	What is ElementClickInterceptedException?	Another element intercepts the click.
+   77	What is TimeoutException?	Expected condition was not satisfied within the timeout.
+   78	What is NoSuchWindowException?	Requested browser window or tab does not exist.
+   79	How do you handle exceptions?	Using try-catch-finally and appropriate recovery strategies.
+   80	How do you handle stale elements?	Re-locate the element and retry the operation where appropriate.
+
+10. Selenium framework and automation architecture :
+    #	Interview question	Key answer
+    81	What is an automation framework?	Structured architecture for developing, executing and maintaining automated tests.
+    82	What are the types of automation frameworks?	Data-driven, keyword-driven, hybrid, modular and BDD.
+    83	What is Page Object Model (POM)?	Design pattern that separates page locators and operations from test logic.
+    84	What is PageFactory?	Selenium utility that initializes page elements using annotations.
+    85	Difference between POM and PageFactory?	POM is a design pattern; PageFactory is a Selenium utility for element initialization.
+    86	What is TestNG?	Java testing framework supporting annotations, assertions, grouping and parallel execution.
+    87	What is Maven?	Build and dependency management tool.
+    88	What is Gradle?	Build automation and dependency management tool.
+    89	What is data-driven testing?	Executing tests with multiple sets of external test data.
+    90	How do you maintain test data?	Excel, CSV, JSON, databases or other data sources.
+    91	How do you generate automation reports?	Extent Reports, Allure or ReportPortal.
+    92	How do you execute tests in parallel?	TestNG, JUnit or Selenium Grid with suitable thread-safe driver management.
+    93	What is ThreadLocal WebDriver?	Provides separate WebDriver instances for different execution threads.
+    94	What is CI/CD integration?	Integrating automation execution into pipelines such as Jenkins or GitHub Actions.
+    95	How do you manage browser configurations?	Centralized configuration using Options classes and configuration files.
+
+11. Real-time Selenium scenario-based questions :
+    These questions are particularly important for experienced automation engineers.
+    #	Scenario-based question	What interviewer expects
+    96	How do you handle dynamic web elements?	Dynamic XPath, CSS, explicit waits and stable attributes.
+    97	How do you handle an element that appears after 10 seconds?	Explicit Wait.
+    98	How do you handle an element inside nested iframes?	Switch through the parent and child frames.
+    99	How do you handle multiple windows when their titles are unknown?	Iterate through window handles and identify the required window.
+    100	How do you automate file uploads?	sendKeys() with an absolute file path for an input of type file.
+    101	How do you automate file downloads?	Configure browser download preferences and verify using Java File I/O.
+    102	How do you handle CAPTCHA?	Do not automate CAPTCHA bypass; use a test environment or approved test bypass.
+    103	How do you handle OTP-based authentication?	Use an approved test OTP mechanism or test environment integration.
+    104	How do you handle Shadow DOM?	Use getShadowRoot() and locate elements inside the shadow root.
+    105	How do you handle an element that is not clickable?	Investigate overlays, visibility, enabled state, timing and locator accuracy.
+    106	How do you handle browser notifications?	Configure browser permissions using supported browser capabilities or CDP.
+    107	How do you execute tests across Chrome, Firefox and Edge?	Parameterized browser configuration and WebDriver factory.
+    108	How do you reduce flaky test cases?	Stable locators, synchronization, isolated test data and reliable cleanup.
+    109	How do you handle dynamic tables?	Locate rows and columns dynamically and validate the required cell.
+    110	How do you automate pagination?	Iterate through pages and validate records.
+    111	How do you handle calendar date pickers?	Select dates using appropriate locators and navigation logic.
+    112	How do you execute tests in Docker?	Containerized browser/Grid execution.
+    113	How do you troubleshoot a test that passes locally but fails in CI?	Investigate environment, timing, browser versions, data and resource constraints.
+    114	How do you handle test dependencies?	Independent tests wherever possible; controlled setup and teardown.
+    115	How do you design a reusable automation framework?	Separation of concerns, reusable utilities, configuration, reporting and maintainability.
+
+12. Practical coding questions :
+    These are coding exercises worth practising in IntelliJ using Java 17 and Selenium 4.
+    #	Coding exercise	Difficulty
+    1	Open Chrome and navigate to a website.	Beginner
+    2	Find all links on a webpage and print their text.	Beginner
+    3	Count the total number of images on a webpage.	Beginner
+    4	Handle dropdowns using Select class.	Beginner
+    5	Handle JavaScript alerts.	Beginner
+    6	Switch between multiple windows.	Intermediate
+    7	Perform mouse hover and drag-and-drop.	Intermediate
+    8	Handle dynamic XPath and CSS locators.	Intermediate
+    9	Implement Explicit and Fluent Wait.	Intermediate
+    10	Upload and download files.	Intermediate
+    11	Capture screenshots when a test fails.	Intermediate
+    12	Handle nested frames.	Intermediate
+    13	Automate dynamic web tables.	Intermediate
+    14	Handle Shadow DOM elements.	Advanced
+    15	Build a Data-Driven Framework using TestNG.	Advanced
+    16	Implement Page Object Model.	Advanced
+    17	Implement ThreadLocal WebDriver.	Advanced
+    18	Execute parallel tests using Selenium Grid.	Advanced
+    19	Integrate Selenium with Jenkins.	Advanced
+    20	Design a complete hybrid automation framework.	Advanced

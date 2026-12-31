@@ -1,0 +1,87 @@
+
+When User have following data
+    |Name|
+    |Product|
+    |Address|
+    |Info|
+    |BasicDetails|
+
+Case 1 =>
+
+  List<String> data =  datatable.asList();
+
+   String name = data.get(1);
+   String age = data.get(2);
+
+
+
+
+Case 2 =>
+
+ public void cucumber_step(DataTable datatable)
+ {
+
+     for(int i=0; i<datatable.asList().size(); i++)
+     {
+        System.out.println(datatable.get(i));
+     }
+
+ }
+
+ Case 3 =>
+
+ public void cucumber_step(DataTable datatable)
+ {
+
+    for(int i=0; i<datatable.asList().size();i++)
+    {
+        System.out.println(datatable.cells().get(i).get(0));
+    }
+ }
+
+*********************************************************************************
+When User have following data
+    |Name|Age|Address|
+    |Raj|30|Noida|
+
+
+ Case 4 =>
+
+  public void cucumberStep(DataTable datatable)
+  {
+     List<Map<String,String>>  data = datatable.asMaps(String.class,String.class)
+
+      String name = data.get(0).get("Name");
+      String age = data.get(0).get("Age");
+      String address = datat.get(0).get("Address");
+  }
+
+
+ Case 5 =>
+
+   public void cucumberStep(DataTable table)
+   {
+        List<Map<String,String>> data = datatable.asMaps(String.class,String.class);
+
+        for(  Map.Entry<String,String>  e :  data.get().entrySet())
+        {
+            System.out.println(e.getKey()  + " == " + e.getValue());
+        }
+
+   }
+
+ *********************************************************************************
+
+Case 6  =>
+
+Then user verify following fields are displayed on Maturity Details page
+  |Instruction|Paid to|
+
+@When("user verify following fields are displayed on Interest Details page")
+    public void user_verify_following_fields_on_interest_details_page(oopsadvance.io.cucumber.datatable.DataTable dataTable){
+        for(int i = 0; i < dataTable.cells().get(0).size(); i++) {
+            String field = dataTable.cells().get(0).get(i);
+            boolean fieldPresent = new TermDepositsPage().getInterestDetailsPageDetails(field);
+            this.sharedObjects.softAssert.assertTrue(fieldPresent, "Scenario failed at this test step : " + CucumberListeners.stepName);
+        }
+    }

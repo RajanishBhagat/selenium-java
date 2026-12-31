@@ -1,0 +1,4 @@
+00:49:13.384 [AWT-EventQueue-0] INFO  c.b.sdk.actions.DisableBrowserStack - Setting disable browserstack run update
+00:49:13.390 [AWT-EventQueue-0] INFO  c.b.sdk.actions.EnableBrowserStack - Setting enable browserstack run update
+01:05:35.289 [ApplicationImpl pooled thread 4211] INFO  c.b.s.l.BrowserStackRunExtension - application
+01:05:35.289 [ApplicationImpl pooled thread 4211] INFO  com.browserstack.sdk.utils.Helpers - null
